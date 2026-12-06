@@ -37,8 +37,9 @@ class GoogleCalendarConnector(Connector):
         if not secret_path.exists():
             return None
 
+        token_path.parent.mkdir(parents=True, exist_ok=True)
         flow = InstalledAppFlow.from_client_secrets_file(str(secret_path), SCOPES)
-        creds = flow.run_local_server(port=0)
+        creds = flow.run_local_server(port=settings.google_oauth_redirect_port)
         token_path.write_text(creds.to_json(), encoding="utf-8")
         return creds
 

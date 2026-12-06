@@ -32,7 +32,7 @@ def connect_calendar():
     connector = GoogleCalendarConnector()
     creds = connector.authorize()
     if creds is None:
-        typer.echo(json.dumps({"ok": False, "error": "Missing GOOGLE_CLIENT_SECRET_FILE or GOOGLE_TOKEN_FILE, or the secret file was not found."}, ensure_ascii=False, indent=2))
+        typer.echo(json.dumps({"ok": False, "error": "Set GOOGLE_CLIENT_SECRET_FILE to your OAuth client JSON. GOOGLE_TOKEN_FILE is optional and defaults to ~/.task_reminder/google_token.json."}, ensure_ascii=False, indent=2))
         raise typer.Exit(code=1)
     typer.echo(json.dumps({"ok": True, "message": "Google Calendar token saved."}, ensure_ascii=False, indent=2))
 

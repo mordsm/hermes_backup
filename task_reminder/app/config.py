@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass(slots=True)
@@ -13,7 +14,8 @@ class Settings:
     telegram_chat_id: str | None = os.getenv("TELEGRAM_CHAT_ID")
 
     google_client_secret_file: str | None = os.getenv("GOOGLE_CLIENT_SECRET_FILE")
-    google_token_file: str | None = os.getenv("GOOGLE_TOKEN_FILE")
+    google_token_file: str | None = os.getenv("GOOGLE_TOKEN_FILE", str(Path.home() / ".task_reminder" / "google_token.json"))
+    google_oauth_redirect_port: int = int(os.getenv("GOOGLE_OAUTH_REDIRECT_PORT", "8080"))
 
     trello_api_key: str | None = os.getenv("TRELLO_API_KEY")
     trello_token: str | None = os.getenv("TRELLO_TOKEN")
